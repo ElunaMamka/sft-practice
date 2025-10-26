@@ -1,0 +1,27 @@
+{
+  "model": {
+    "model_path": "/data/tianjh/work/models/Qwen3/0.6B-Base"
+  },
+  "training": {
+    "learning_rate": 5e-5,
+    "batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "num_epochs": 5,
+    "warmup_steps": 100,
+    "max_grad_norm": 1.0,
+    "weight_decay": 0.01
+  },
+  "lora": {
+    "r": 8,
+    "alpha": 32,
+    "dropout": 0.1,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  },
+  "data": {
+    "train_file": "/data/tianjh/work/dataset/lima/train.jsonl",
+    "max_length": 1024
+  },
+  "output": {
+    "output_dir": "./checkpoints_ddp"
+  }
+}
