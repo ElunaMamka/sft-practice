@@ -90,10 +90,10 @@ class Trainer:
                 self.optimizer.step()
                 self.scheduler.step()
                 self.optimizer.zero_grad()
-                    self.global_step += 1
+                self.global_step += 1
                 step_loss = loss.item() * self.gradient_accumulation_steps
                 ppl = math.exp(step_loss)
-                    current_lr = self.scheduler.get_last_lr()[0]
+                current_lr = self.scheduler.get_last_lr()[0]
                 progress_bar.set_postfix({'loss': f'{step_loss:.4f}', 'ppl': f'{ppl:.2f}', 'lr': f'{current_lr:.2e}'})
                 if self.use_wandb:
                     log_dict = {"train/loss": step_loss, "train/perplexity": ppl, "train/learning_rate": current_lr, "train/grad_norm": grad_norm.item(), "train/epoch": epoch + (batch_idx + 1) / len(self.train_dataloader), "train/step": self.global_step}
